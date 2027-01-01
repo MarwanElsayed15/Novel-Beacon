@@ -15,7 +15,37 @@
 
 # 📖 Project Overview
 
-Novel Beacon recommends novels from the [Best Books Ever catalog](https://www.kaggle.com/datasets/pooriamst/best-books-ever-dataset) using three ranked genres, a short description of the reader’s taste and optional favorite titles.
+**Novel Beacon** is an AI-powered, personalized novel recommendation system designed to help readers discover their next favorite book based on their individual reading tastes.
+
+Readers provide their three favorite genres, a short description of what they enjoy or dislike in novels, and optionally a list of books they have previously enjoyed. The system considers deeper storytelling preferences, such as character personalities, narrative style, emotional tone, plot complexity, and recurring themes.
+
+The system combines **Retrieval-Augmented Generation (RAG)**, **LangChain**, and a **fine-tuned Llama 3.1 8B Instruct** model to generate personalized and explainable recommendations from a catalog of 29,756 books.
+
+### 🔍 How It Works
+
+1. **Preference Extraction** — LangChain processes the reader's natural language input and extracts their likes, dislikes, and storytelling preferences.
+
+2. **Semantic Retrieval** — A MiniLM embedding model converts the reader's preferences and previously liked book descriptions into a numerical representation. FAISS searches the vector database for semantically similar novels.
+
+3. **Weighted Ranking** — Retrieved novels are ranked using semantic similarity (65%), favorite genre matching (25%), and book ratings (10%). Previously liked titles are excluded from recommendations.
+
+4. **Recommendation Diversification** — Maximal Marginal Relevance (MMR) balances relevance and diversity, reducing repetitive recommendations and encouraging readers to explore different stories.
+
+5. **Personalized Recommendations** — The fine-tuned language model evaluates the eight shortlisted novels and categorizes its selections into three match levels:
+
+   - 🟢 **Strong Match** — Novels closely aligned with the reader's preferences.
+   - 🟡 **Moderate Match** — Novels that satisfy several preferences with some differences.
+   - 🔴 **Weak Match** — Novels that partially match the reader's interests and offer opportunities for exploration.
+
+6. **Structured Output** — LangChain's output parser organizes the recommendations into a consistent structure, with personalized explanations and short teasers intended to avoid spoilers.
+
+### 🧠 Model Training
+
+The language model was fine-tuned using **480 task-specific training examples**, covering 20 primary genres, through supervised fine-tuning with LoRA and 4-bit quantization.
+
+Fine-tuning specializes the model's recommendation and summarization behavior, while RAG provides access to actual book information. This separation allows the novel catalog to be expanded and reindexed without retraining the language model.
+
+The goal of Novel Beacon is to make book discovery more personal, transparent, and enjoyable by helping readers understand not only **what to read next, but also why they might enjoy it.**
 
 # ✨ Features
 
@@ -109,7 +139,7 @@ Mean similarity fell by **5.1%** across three runs. Fantasy had the largest drop
 - Exact title filtering can miss collections containing a favorite. Group books by work and series before ranking.
 - Ask readers to score usefulness on new profiles before reporting recommendation accuracy.
 
-[Step-by-step guide](RUN.md) · [Separate 1,000-book CPU experiment](NovelBeacon_Demo.ipynb) · [CPU results](NovelBeacon_results.csv)
+[Step-by-step guide](RUN.md)
 
 # 📚 About the Challenge
 
